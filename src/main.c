@@ -82,6 +82,54 @@ void compareAlgorithms()
     }
 }
 
+void displayAlgorithmReport(
+    const char *algorithmName,
+    int result,
+    int nodesExplored,
+    int pathLength,
+    double executionTime)
+{
+    MazeStatistics stats = calculateMazeStatistics();
+
+    double coverage = 0.0;
+
+    if (stats.walkableCells > 0)
+    {
+        coverage =
+            ((double)nodesExplored / stats.walkableCells) * 100.0;
+    }
+
+    printf("\n========================================\n");
+    printf("       %s ANALYSIS REPORT\n", algorithmName);
+    printf("========================================\n");
+
+    printf("Path Status       : %s\n",
+           result ? "FOUND" : "NOT FOUND");
+
+    printf("Total Maze Cells  : %d\n",
+           stats.totalCells);
+
+    printf("Wall Cells        : %d\n",
+           stats.wallCells);
+
+    printf("Walkable Cells    : %d\n",
+           stats.walkableCells);
+
+    printf("Nodes Explored    : %d\n",
+           nodesExplored);
+
+    printf("Path Length       : %d steps\n",
+           pathLength);
+
+    printf("Search Coverage   : %.2f%%\n",
+           coverage);
+
+    printf("Execution Time    : %.2f microseconds\n",
+           executionTime);
+
+    printf("========================================\n");
+}
+
 int main()
 {
     int choice;
@@ -125,20 +173,52 @@ if (scanf("%d", &choice) != 1)
                 break;
 
             case 2:
-                initializeMaze();
+{
+    initializeMaze();
 
-                printf("\nRunning BFS...\n");
+    clock_t startTime = clock();
 
-                bfs();
-                break;
+    int result = bfs();
+
+    clock_t endTime = clock();
+
+    double executionTime =
+        ((double)(endTime - startTime) / CLOCKS_PER_SEC) * 1000000;
+
+    displayAlgorithmReport(
+        "BFS",
+        result,
+        getBFSNodesExplored(),
+        getBFSPathLength(),
+        executionTime
+    );
+
+    break;
+}
 
             case 3:
-                initializeMaze();
+{
+    initializeMaze();
 
-                printf("\nRunning DFS...\n");
+    clock_t startTime = clock();
 
-                dfs();
-                break;
+    int result = dfs();
+
+    clock_t endTime = clock();
+
+    double executionTime =
+        ((double)(endTime - startTime) / CLOCKS_PER_SEC) * 1000000;
+
+    displayAlgorithmReport(
+        "DFS",
+        result,
+        getDFSNodesExplored(),
+        getDFSPathLength(),
+        executionTime
+    );
+
+    break;
+}
 
             case 4:
                 compareAlgorithms();

@@ -204,3 +204,28 @@ int validateMaze()
 
     return 1;
 }
+MazeStatistics calculateMazeStatistics()
+{
+    MazeStatistics stats;
+
+    stats.totalCells = ROWS * COLS;
+    stats.wallCells = 0;
+    stats.walkableCells = 0;
+
+    for (int row = 0; row < ROWS; row++)
+    {
+        for (int col = 0; col < COLS; col++)
+        {
+            if (maze[row][col] == '#')
+            {
+                stats.wallCells++;
+            }
+            else
+            {
+                stats.walkableCells++;
+            }
+        }
+    }
+
+    return stats;
+}

@@ -15,6 +15,13 @@ typedef struct
     int col;
 } Position;
 
+typedef struct
+{
+    int totalCells;
+    int wallCells;
+    int walkableCells;
+} MazeStatistics;
+
 extern char maze[ROWS][COLS];
 
 extern Position start;
@@ -31,5 +38,7 @@ int isWalkable(int row, int col);
 void createCustomMaze();
 
 int validateMaze();
+
+MazeStatistics calculateMazeStatistics();
 
 #endif
