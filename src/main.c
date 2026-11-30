@@ -102,8 +102,17 @@ int main()
         printf("6. Create Custom Maze\n");
         printf("7. Exit\n");
 
+        
         printf("\nEnter your choice: ");
-        scanf("%d", &choice);
+
+if (scanf("%d", &choice) != 1)
+{
+    printf("\nInvalid input! Please enter a number.\n");
+
+    while (getchar() != '\n');
+
+    continue;
+}
 
         switch (choice)
         {

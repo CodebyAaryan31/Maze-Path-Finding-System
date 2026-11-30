@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <string.h>
+
 #include "maze.h"
 
 char maze[ROWS][COLS];
@@ -88,11 +90,20 @@ int isWalkable(int row, int col)
 
 void createCustomMaze()
 {
-    printf("\nCreate Your Custom Maze\n");
-    printf("Use '#' for walls and spaces for paths.\n");
-    printf("Enter 'S' for start and 'E' for destination.\n");
+    char inputRow[100];
 
-    printf("\nEnter maze row by row (%d rows):\n", ROWS);
+    printf("\n====================================\n");
+    printf("         CREATE CUSTOM MAZE\n");
+    printf("====================================\n");
+
+    printf("Symbols:\n");
+    printf("# = Wall\n");
+    printf("Space = Path\n");
+    printf("S = Starting point\n");
+    printf("E = Destination\n");
+
+    printf("\nEnter exactly %d characters per row.\n", COLS);
+    printf("Enter %d rows.\n\n", ROWS);
 
     int startCount = 0;
     int endCount = 0;
@@ -101,9 +112,27 @@ void createCustomMaze()
     {
         printf("Row %d: ", row + 1);
 
+        scanf("%99s", inputRow);
+
+        if (strlen(inputRow) != COLS)
+        {
+            printf("\nInvalid row length!\n");
+            printf("Each row must contain exactly %d characters.\n", COLS);
+
+            initializeMaze();
+            return;
+        }
+
         for (int col = 0; col < COLS; col++)
         {
-            scanf(" %c", &maze[row][col]);
+            if (inputRow[col] == '.')
+{
+    maze[row][col] = ' ';
+}
+else
+{
+    maze[row][col] = inputRow[col];
+}
 
             if (maze[row][col] == 'S')
             {
@@ -121,15 +150,57 @@ void createCustomMaze()
         }
     }
 
-    if (startCount != 1 || endCount != 1)
+    if (!validateMaze())
     {
-        printf("\nInvalid maze!\n");
-        printf("The maze must contain exactly one S and one E.\n");
-
+        printf("\nCustom maze rejected!\n");
         initializeMaze();
         return;
     }
 
     printf("\nCustom maze created successfully!\n");
     displayMaze();
+}
+
+int validateMaze()
+{
+    int startCount = 0;
+    int endCount = 0;
+
+    for (int row = 0; row < ROWS; row++)
+    {
+        for (int col = 0; col < COLS; col++)
+        {
+            char cell = maze[row][col];
+
+            if (cell == 'S')
+            {
+                startCount++;
+            }
+            else if (cell == 'E')
+            {
+                endCount++;
+            }
+            else if (cell != '#' && cell != ' ')
+            {
+                printf("\nInvalid character '%c' at row %d, column %d\n",
+                       cell, row + 1, col + 1);
+
+                return 0;
+            }
+        }
+    }
+
+    if (startCount != 1)
+    {
+        printf("\nMaze must contain exactly one starting point (S).\n");
+        return 0;
+    }
+
+    if (endCount != 1)
+    {
+        printf("\nMaze must contain exactly one destination (E).\n");
+        return 0;
+    }
+
+    return 1;
 }

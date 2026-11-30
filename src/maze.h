@@ -30,4 +30,6 @@ int isWalkable(int row, int col);
 
 void createCustomMaze();
 
+int validateMaze();
+
 #endif
