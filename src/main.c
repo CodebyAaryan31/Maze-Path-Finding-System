@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 #include "maze.h"
-#include "bfs.h"
+#include "dfs.h"
 
 int main()
 {
@@ -14,9 +14,9 @@ int main()
     printf("\nOriginal Maze:\n");
     displayMaze();
 
-    printf("\nRunning BFS...\n");
+    printf("\nRunning DFS...\n");
 
-    int result = bfs();
+    int result = dfs();
 
     if (result)
     {
