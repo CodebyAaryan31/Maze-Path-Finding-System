@@ -1,34 +1,50 @@
 #include <stdio.h>
+
 #include "maze.h"
+#include "queue.h"
 
 int main()
 {
-    printf("\n====================================\n");
-    printf("      MAZE PATH FINDING SYSTEM\n");
-    printf("====================================\n");
-
     initializeMaze();
 
-    printf("\nOriginal Maze:\n");
+    Queue q;
 
-    displayMaze();
+    initializeQueue(&q);
 
-    printf("Start Position: (%d, %d)\n",
-           start.row, start.col);
+    printf("====================================\n");
+    printf("        QUEUE TESTING SYSTEM\n");
+    printf("====================================\n\n");
 
-    printf("End Position: (%d, %d)\n",
-           end.row, end.col);
+    printf("Queue Empty: %d\n", isEmpty(&q));
 
-    printf("\nTesting Position Validation:\n");
+    Position p1 = {1, 1};
+    Position p2 = {1, 2};
+    Position p3 = {2, 1};
 
-    printf("(1,1) Walkable: %d\n",
-           isWalkable(1,1));
+    enqueue(&q, p1);
+    enqueue(&q, p2);
+    enqueue(&q, p3);
 
-    printf("(0,0) Walkable: %d\n",
-           isWalkable(0,0));
+    printf("\nQueue Size: %d\n", q.size);
 
-    printf("(20,20) Valid: %d\n",
-           isValidPosition(20,20));
+    Position frontValue = peek(&q);
+
+    printf("Front Position: (%d, %d)\n",
+           frontValue.row,
+           frontValue.col);
+
+    printf("\nRemoving Elements:\n");
+
+    while (!isEmpty(&q))
+    {
+        Position p = dequeue(&q);
+
+        printf("Removed: (%d, %d)\n",
+               p.row,
+               p.col);
+    }
+
+    printf("\nQueue Empty: %d\n", isEmpty(&q));
 
     return 0;
 }
