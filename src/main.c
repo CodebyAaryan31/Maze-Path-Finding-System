@@ -7,79 +7,136 @@
 
 void compareAlgorithms()
 {
-    clock_t startTime;
-    clock_t endTime;
+    int bfsResult;
+    int dfsResult;
+
+    int bfsNodes;
+    int dfsNodes;
+
+    int bfsPath;
+    int dfsPath;
+
+    clock_t bfsStart, bfsEnd;
+    clock_t dfsStart, dfsEnd;
 
     double bfsTime;
     double dfsTime;
 
-    int bfsResult;
-    int dfsResult;
-
-    printf("\n========================================\n");
-    printf("        BFS VS DFS COMPARISON\n");
-    printf("========================================\n");
-
-    // Run BFS
     initializeMaze();
 
-    startTime = clock();
+    printf("\n========================================\n");
+    printf("       BFS VS DFS COMPARISON\n");
+    printf("========================================\n");
+
+    // ---------------- BFS ----------------
+
+    bfsStart = clock();
 
     bfsResult = bfs();
 
-    endTime = clock();
+    bfsEnd = clock();
 
-    bfsTime = ((double)(endTime - startTime) / CLOCKS_PER_SEC) * 1000000;
+    bfsTime = ((double)(bfsEnd - bfsStart) / CLOCKS_PER_SEC) * 1000000;
 
-    int bfsNodes = getBFSNodesExplored();
-    int bfsPath = getBFSPathLength();
+    bfsNodes = getBFSNodesExplored();
+    bfsPath = getBFSPathLength();
 
-    // Run DFS
+    // ---------------- DFS ----------------
+
     initializeMaze();
 
-    startTime = clock();
+    dfsStart = clock();
 
     dfsResult = dfs();
 
-    endTime = clock();
+    dfsEnd = clock();
 
-    dfsTime = ((double)(endTime - startTime) / CLOCKS_PER_SEC) * 1000000;
+    dfsTime = ((double)(dfsEnd - dfsStart) / CLOCKS_PER_SEC) * 1000000;
 
-    int dfsNodes = getDFSNodesExplored();
-    int dfsPath = getDFSPathLength();
+    dfsNodes = getDFSNodesExplored();
+    dfsPath = getDFSPathLength();
 
-    // Display comparison
-    printf("\n========== RESULTS ==========\n");
+    // ---------------- RESULTS ----------------
 
-    printf("\nBFS:\n");
-    printf("Path Found       : %s\n", bfsResult ? "Yes" : "No");
-    printf("Nodes Explored   : %d\n", bfsNodes);
-    printf("Path Length      : %d\n", bfsPath);
-    printf("Execution Time   : %.2f microseconds\n", bfsTime);
+    printf("\nAlgorithm      Nodes Explored    Path Length    Time (us)\n");
 
-    printf("\nDFS:\n");
-    printf("Path Found       : %s\n", dfsResult ? "Yes" : "No");
-    printf("Nodes Explored   : %d\n", dfsNodes);
-    printf("Path Length      : %d\n", dfsPath);
-    printf("Execution Time   : %.2f microseconds\n", dfsTime);
+    printf("----------------------------------------------------------\n");
 
-    printf("\n============================\n");
+    printf("BFS            %-15d %-14d %.2f\n",
+           bfsNodes, bfsPath, bfsTime);
+
+    printf("DFS            %-15d %-14d %.2f\n",
+           dfsNodes, dfsPath, dfsTime);
+
+    printf("----------------------------------------------------------\n");
+
+    // Shortest path comparison
+
+    printf("\nShortest Path:\n");
 
     if (bfsResult && dfsResult)
     {
         if (bfsPath < dfsPath)
         {
-            printf("BFS found a shorter path!\n");
+            printf("BFS found the shorter path.\n");
         }
         else if (dfsPath < bfsPath)
         {
-            printf("DFS found a shorter path in this maze.\n");
+            printf("DFS found the shorter path in this maze.\n");
         }
         else
         {
             printf("Both algorithms found paths of equal length.\n");
         }
     }
+    else if (bfsResult)
+    {
+        printf("Only BFS found a path.\n");
+    }
+    else if (dfsResult)
+    {
+        printf("Only DFS found a path.\n");
+    }
+    else
+    {
+        printf("Neither algorithm found a path.\n");
+    }
+
+    // Node comparison
+
+    printf("\nNodes Explored:\n");
+
+    if (bfsNodes < dfsNodes)
+    {
+        printf("BFS explored fewer nodes.\n");
+    }
+    else if (dfsNodes < bfsNodes)
+    {
+        printf("DFS explored fewer nodes.\n");
+    }
+    else
+    {
+        printf("Both explored the same number of nodes.\n");
+    }
+
+    // Time comparison
+
+    printf("\nExecution Time:\n");
+
+    if (bfsTime < dfsTime)
+    {
+        printf("BFS was faster in this execution.\n");
+    }
+    else if (dfsTime < bfsTime)
+    {
+        printf("DFS was faster in this execution.\n");
+    }
+    else
+    {
+        printf("Both had approximately equal execution time.\n");
+    }
+
+    printf("\n========================================\n");
 }
 
 void displayAlgorithmReport(
