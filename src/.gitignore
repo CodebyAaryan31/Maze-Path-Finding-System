@@ -1,0 +1,9 @@
+# Compiled executable
+maze.exe
+maze
+
+# Object files
+*.o
+
+# VS Code settings (optional)
+.vscode/
