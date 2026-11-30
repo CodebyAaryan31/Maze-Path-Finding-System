@@ -1,39 +1,34 @@
 #include <stdio.h>
-
-#define ROWS 10
-#define COLS 10
+#include "maze.h"
 
 int main()
 {
-    char maze[ROWS][COLS] =
-    {
-        {'#','#','#','#','#','#','#','#','#','#'},
-        {'#','S',' ',' ','#',' ',' ',' ',' ','#'},
-        {'#',' ','#',' ','#',' ','#','#',' ','#'},
-        {'#',' ','#',' ',' ',' ','#',' ',' ','#'},
-        {'#',' ','#','#','#',' ','#',' ','#','#'},
-        {'#',' ',' ',' ','#',' ',' ',' ','#','#'},
-        {'#','#','#',' ','#','#','#',' ','#','#'},
-        {'#',' ',' ',' ',' ',' ','#',' ',' ','#'},
-        {'#','#','#','#','#',' ',' ',' ','E','#'},
-        {'#','#','#','#','#','#','#','#','#','#'}
-    };
+    printf("\n====================================\n");
+    printf("      MAZE PATH FINDING SYSTEM\n");
+    printf("====================================\n");
 
-    printf("\n==============================\n");
-    printf("    MAZE PATH FINDING SYSTEM\n");
-    printf("==============================\n\n");
+    initializeMaze();
 
-    printf("Maze:\n\n");
+    printf("\nOriginal Maze:\n");
 
-    for (int i = 0; i < ROWS; i++)
-    {
-        for (int j = 0; j < COLS; j++)
-        {
-            printf("%c ", maze[i][j]);
-        }
+    displayMaze();
 
-        printf("\n");
-    }
+    printf("Start Position: (%d, %d)\n",
+           start.row, start.col);
+
+    printf("End Position: (%d, %d)\n",
+           end.row, end.col);
+
+    printf("\nTesting Position Validation:\n");
+
+    printf("(1,1) Walkable: %d\n",
+           isWalkable(1,1));
+
+    printf("(0,0) Walkable: %d\n",
+           isWalkable(0,0));
+
+    printf("(20,20) Valid: %d\n",
+           isValidPosition(20,20));
 
     return 0;
 }
