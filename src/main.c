@@ -3,6 +3,7 @@
 #include "maze.h"
 #include "bfs.h"
 #include "dfs.h"
+#include "tests.h"
 
 void compareAlgorithms()
 {
@@ -100,7 +101,9 @@ int main()
         printf("4. Compare BFS and DFS\n");
         printf("5. Reset Maze\n");
         printf("6. Create Custom Maze\n");
-        printf("7. Exit\n");
+        printf("7. Run Tests\n");
+        printf("8. Exit\n");
+
 
         
         printf("\nEnter your choice: ");
@@ -153,8 +156,12 @@ if (scanf("%d", &choice) != 1)
                 break;
 
             case 7:
-                printf("\nThank you for using Maze Path Finding System!\n");
-                return 0;
+    runTests();
+    break;
+
+case 8:
+    printf("\nThank you for using Maze Path Finding System!\n");
+    return 0;
 
             default:
                 printf("\nInvalid choice! Please enter a number between 1 and 7.\n");
