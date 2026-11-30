@@ -5,4 +5,7 @@
 
 int dfs();
 
+int getDFSNodesExplored();
+int getDFSPathLength();
+
 #endif

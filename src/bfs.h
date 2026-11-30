@@ -5,4 +5,7 @@
 
 int bfs();
 
+int getBFSNodesExplored();
+int getBFSPathLength();
+
 #endif

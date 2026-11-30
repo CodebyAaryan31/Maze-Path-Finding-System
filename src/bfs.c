@@ -4,6 +4,9 @@
 #include "queue.h"
 #include "bfs.h"
 
+int bfsNodesExplored = 0;
+int bfsPathLength = 0;
+
 int bfs()
 {
     int visited[ROWS][COLS] = {0};
@@ -26,6 +29,7 @@ int bfs()
     while (!isEmpty(&q))
     {
         Position current = dequeue(&q);
+        bfsNodesExplored++;
 
         if (current.row == end.row &&
             current.col == end.col)
@@ -70,6 +74,8 @@ int bfs()
             maze[current.row][current.col] = '*';
         }
 
+        bfsPathLength++;
+
         current = parent[current.row][current.col];
     }
 
@@ -82,4 +88,14 @@ else
 }
 
     return found;
+}
+
+int getBFSNodesExplored()
+{
+    return bfsNodesExplored;
+}
+
+int getBFSPathLength()
+{
+    return bfsPathLength;
 }

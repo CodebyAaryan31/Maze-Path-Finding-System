@@ -4,16 +4,20 @@
 
 int visited[ROWS][COLS] = {0};
 
+int dfsNodesExplored = 0;
+int dfsPathLength = 0;
+
 int dfsRecursive(int row, int col)
 {
     // Destination reached
     if (row == end.row && col == end.col)
     {
         return 1;
-    }
+    }   
 
     // Mark current cell as visited
     visited[row][col] = 1;
+    dfsNodesExplored++;
 
     // Four possible movement directions
     int rowDirection[] = {-1, 1, 0, 0};
@@ -31,14 +35,16 @@ int dfsRecursive(int row, int col)
         {
             // Recursively explore the next cell
             if (dfsRecursive(newRow, newCol))
-            {
-                if (maze[row][col] != 'S')
-                {
-                    maze[row][col] = '*';
-                }
+{
+    dfsPathLength++;
 
-                return 1;
-            }
+    if (maze[row][col] != 'S')
+    {
+        maze[row][col] = '*';
+    }
+
+    return 1;
+}
         }
     }
 
@@ -48,6 +54,8 @@ int dfsRecursive(int row, int col)
 
 int dfs()
 {
+    dfsNodesExplored = 0;
+    dfsPathLength = 0;
     // Reset visited array
     for (int row = 0; row < ROWS; row++)
     {
@@ -71,4 +79,13 @@ int dfs()
     }
 
     return result;
+}
+int getDFSNodesExplored()
+{
+    return dfsNodesExplored;
+}
+
+int getDFSPathLength()
+{
+    return dfsPathLength;
 }

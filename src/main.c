@@ -1,8 +1,85 @@
 #include <stdio.h>
-
+#include <time.h>
 #include "maze.h"
 #include "bfs.h"
 #include "dfs.h"
+
+void compareAlgorithms()
+{
+    clock_t startTime;
+    clock_t endTime;
+
+    double bfsTime;
+    double dfsTime;
+
+    int bfsResult;
+    int dfsResult;
+
+    printf("\n========================================\n");
+    printf("        BFS VS DFS COMPARISON\n");
+    printf("========================================\n");
+
+    // Run BFS
+    initializeMaze();
+
+    startTime = clock();
+
+    bfsResult = bfs();
+
+    endTime = clock();
+
+    bfsTime = ((double)(endTime - startTime) / CLOCKS_PER_SEC) * 1000000;
+
+    int bfsNodes = getBFSNodesExplored();
+    int bfsPath = getBFSPathLength();
+
+    // Run DFS
+    initializeMaze();
+
+    startTime = clock();
+
+    dfsResult = dfs();
+
+    endTime = clock();
+
+    dfsTime = ((double)(endTime - startTime) / CLOCKS_PER_SEC) * 1000000;
+
+    int dfsNodes = getDFSNodesExplored();
+    int dfsPath = getDFSPathLength();
+
+    // Display comparison
+    printf("\n========== RESULTS ==========\n");
+
+    printf("\nBFS:\n");
+    printf("Path Found       : %s\n", bfsResult ? "Yes" : "No");
+    printf("Nodes Explored   : %d\n", bfsNodes);
+    printf("Path Length      : %d\n", bfsPath);
+    printf("Execution Time   : %.2f microseconds\n", bfsTime);
+
+    printf("\nDFS:\n");
+    printf("Path Found       : %s\n", dfsResult ? "Yes" : "No");
+    printf("Nodes Explored   : %d\n", dfsNodes);
+    printf("Path Length      : %d\n", dfsPath);
+    printf("Execution Time   : %.2f microseconds\n", dfsTime);
+
+    printf("\n============================\n");
+
+    if (bfsResult && dfsResult)
+    {
+        if (bfsPath < dfsPath)
+        {
+            printf("BFS found a shorter path!\n");
+        }
+        else if (dfsPath < bfsPath)
+        {
+            printf("DFS found a shorter path in this maze.\n");
+        }
+        else
+        {
+            printf("Both algorithms found paths of equal length.\n");
+        }
+    }
+}
 
 int main()
 {
@@ -51,7 +128,7 @@ int main()
                 break;
 
             case 4:
-                printf("\nComparison feature will be implemented soon!\n");
+                compareAlgorithms();
                 break;
 
             case 5:
