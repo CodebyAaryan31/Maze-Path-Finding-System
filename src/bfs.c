@@ -57,13 +57,29 @@ int bfs()
     }
 
     if (found)
+{
+    printf("\nPath found using BFS!\n");
+
+    Position current = end;
+
+    while (!(current.row == start.row &&
+             current.col == start.col))
     {
-        printf("\nPath found using BFS!\n");
+        if (maze[current.row][current.col] != 'E')
+        {
+            maze[current.row][current.col] = '*';
+        }
+
+        current = parent[current.row][current.col];
     }
-    else
-    {
-        printf("\nNo path exists!\n");
-    }
+
+    printf("\nSolved Maze:\n");
+    displayMaze();
+}
+else
+{
+    printf("\nNo path exists!\n");
+}
 
     return found;
 }
