@@ -1,50 +1,31 @@
 #include <stdio.h>
 
 #include "maze.h"
-#include "queue.h"
+#include "bfs.h"
 
 int main()
 {
+    printf("\n====================================\n");
+    printf("      MAZE PATH FINDING SYSTEM\n");
+    printf("====================================\n");
+
     initializeMaze();
 
-    Queue q;
+    printf("\nOriginal Maze:\n");
+    displayMaze();
 
-    initializeQueue(&q);
+    printf("\nRunning BFS...\n");
 
-    printf("====================================\n");
-    printf("        QUEUE TESTING SYSTEM\n");
-    printf("====================================\n\n");
+    int result = bfs();
 
-    printf("Queue Empty: %d\n", isEmpty(&q));
-
-    Position p1 = {1, 1};
-    Position p2 = {1, 2};
-    Position p3 = {2, 1};
-
-    enqueue(&q, p1);
-    enqueue(&q, p2);
-    enqueue(&q, p3);
-
-    printf("\nQueue Size: %d\n", q.size);
-
-    Position frontValue = peek(&q);
-
-    printf("Front Position: (%d, %d)\n",
-           frontValue.row,
-           frontValue.col);
-
-    printf("\nRemoving Elements:\n");
-
-    while (!isEmpty(&q))
+    if (result)
     {
-        Position p = dequeue(&q);
-
-        printf("Removed: (%d, %d)\n",
-               p.row,
-               p.col);
+        printf("\nDestination reached successfully!\n");
     }
-
-    printf("\nQueue Empty: %d\n", isEmpty(&q));
+    else
+    {
+        printf("\nDestination is unreachable.\n");
+    }
 
     return 0;
 }
