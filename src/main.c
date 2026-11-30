@@ -94,12 +94,13 @@ int main()
     while (1)
     {
         printf("\n");
-        printf("1. Display Maze\n");
+        printf("\n1. Display Maze\n");
         printf("2. Solve Maze using BFS\n");
         printf("3. Solve Maze using DFS\n");
         printf("4. Compare BFS and DFS\n");
         printf("5. Reset Maze\n");
-        printf("6. Exit\n");
+        printf("6. Create Custom Maze\n");
+        printf("7. Exit\n");
 
         printf("\nEnter your choice: ");
         scanf("%d", &choice);
@@ -139,11 +140,15 @@ int main()
                 break;
 
             case 6:
+                createCustomMaze();
+                break;
+
+            case 7:
                 printf("\nThank you for using Maze Path Finding System!\n");
                 return 0;
 
             default:
-                printf("\nInvalid choice! Please enter a number between 1 and 6.\n");
+                printf("\nInvalid choice! Please enter a number between 1 and 7.\n");
         }
     }
 

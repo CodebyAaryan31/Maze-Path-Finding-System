@@ -85,3 +85,51 @@ int isWalkable(int row, int col)
 
     return 1;
 }
+
+void createCustomMaze()
+{
+    printf("\nCreate Your Custom Maze\n");
+    printf("Use '#' for walls and spaces for paths.\n");
+    printf("Enter 'S' for start and 'E' for destination.\n");
+
+    printf("\nEnter maze row by row (%d rows):\n", ROWS);
+
+    int startCount = 0;
+    int endCount = 0;
+
+    for (int row = 0; row < ROWS; row++)
+    {
+        printf("Row %d: ", row + 1);
+
+        for (int col = 0; col < COLS; col++)
+        {
+            scanf(" %c", &maze[row][col]);
+
+            if (maze[row][col] == 'S')
+            {
+                start.row = row;
+                start.col = col;
+                startCount++;
+            }
+
+            if (maze[row][col] == 'E')
+            {
+                end.row = row;
+                end.col = col;
+                endCount++;
+            }
+        }
+    }
+
+    if (startCount != 1 || endCount != 1)
+    {
+        printf("\nInvalid maze!\n");
+        printf("The maze must contain exactly one S and one E.\n");
+
+        initializeMaze();
+        return;
+    }
+
+    printf("\nCustom maze created successfully!\n");
+    displayMaze();
+}

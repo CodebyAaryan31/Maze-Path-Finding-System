@@ -28,4 +28,6 @@ int isValidPosition(int row, int col);
 
 int isWalkable(int row, int col);
 
+void createCustomMaze();
+
 #endif
